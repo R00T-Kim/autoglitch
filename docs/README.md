@@ -20,6 +20,7 @@ AUTOGLITCH 프로젝트의 설계 문서, 운영 가이드, 연구 맥락을 모
 | `HIL_VALIDATION_REPORT_2026Q1.md` | 2026 Q1 HIL(Hardware-in-the-Loop) 검증 보고서 템플릿 — 실측 데이터 대기 중 |
 | `PLAN_IMPLEMENTATION_STATUS.md` | 구현 계획 대비 현재 완료 상태 스냅샷 |
 | `hardware_setup_diagram.svg` | 하드웨어 연결 구성도 |
+| [`study/`](study/README.md) | Voltage Glitching 학습 로드맵 (전자 기초 → PE204 공략, 6개 모듈) |
 
 ## 읽는 순서
 
