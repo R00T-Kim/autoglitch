@@ -369,6 +369,8 @@ src/
 | [`docs/SOFTWARE_EVOLUTION_2026.md`](docs/SOFTWARE_EVOLUTION_2026.md) | 소프트웨어 업그레이드 rationale과 다음 ROI 항목 |
 | [`docs/HIL_VALIDATION_REPORT_2026Q1.md`](docs/HIL_VALIDATION_REPORT_2026Q1.md) | HIL RC workflow 상태와 evidence tracker |
 | [`docs/REAL_HARDWARE_CHECKLIST.md`](docs/REAL_HARDWARE_CHECKLIST.md) | 첫 실험실 투입 체크리스트 |
+| [`docs/HARDWARE_BOM.md`](docs/HARDWARE_BOM.md) | 하드웨어 BOM (부품 목록) |
+| [`docs/hardware_setup_diagram.svg`](docs/hardware_setup_diagram.svg) | 전압 글리칭 하드웨어 구성도 |
 
 ## 개발
 

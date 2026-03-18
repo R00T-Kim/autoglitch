@@ -367,6 +367,8 @@ Additional project directories:
 | [`docs/SOFTWARE_EVOLUTION_2026.md`](docs/SOFTWARE_EVOLUTION_2026.md) | software-upgrade rationale and next ROI items |
 | [`docs/HIL_VALIDATION_REPORT_2026Q1.md`](docs/HIL_VALIDATION_REPORT_2026Q1.md) | HIL RC workflow status and evidence tracker |
 | [`docs/REAL_HARDWARE_CHECKLIST.md`](docs/REAL_HARDWARE_CHECKLIST.md) | first-lab-use checklist |
+| [`docs/HARDWARE_BOM.md`](docs/HARDWARE_BOM.md) | hardware bill of materials |
+| [`docs/hardware_setup_diagram.svg`](docs/hardware_setup_diagram.svg) | voltage glitching hardware setup diagram |
 
 ## Development
 
