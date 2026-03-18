@@ -34,6 +34,23 @@
 | 3 | **EM Fault Injection (EMFI)** | 고출력 전자기 펄스를 칩 표면에 방사 -> 배선에 유도 전류 발생 -> 로직 오류 | 공간 선택성(spatial selectivity) 우수, 비접촉 | 고가 장비(ChipSHOUTER ~$500+), 위치 탐색 추가 | 높음 | 2차 대안. 전압 글리칭 실패 시 특정 모듈만 교란할 때 고려 |
 | 4 | **Laser Fault Injection (LFI)** | 적외선 레이저를 칩 후면에 조사 -> 광전류 발생 -> 특정 트랜지스터 상태 변경 | 최고 정밀도 (단일 트랜지스터 수준), 높은 재현성 | 칩 후면 연마/개봉 필요, 극고가 장비 ($100K+) | 매우 높음 | 현 단계에서는 비현실적. 학술적 참고용 |
 
+### 2.1.1 전압 글리치 구현 방식 비교
+
+전압 글리치를 하드웨어로 구현하는 방식은 크게 세 가지로 나뉜다. 각 방식의 원리와 장단점, PE204 적용 여부는 다음과 같다.
+
+| 방식 | 원리 | 장점 | 단점 | PE204 적용 |
+|------|------|------|------|------------|
+| Signal Generator | 프로그래머블 PSU/파형 생성기로 전압 제어 | 정밀한 전압 레벨 제어 | 비싸고 복잡, 별도 전원 buffer 필요 | 비용 과다 |
+| Switching (MUX) | 정상 전압 ↔ 글리치 전압 멀티플렉서 전환 | 정확한 전압 제어 가능, 재현성 높음 | MUX의 on-resistance로 고전류 타깃 부적합, 회로 복잡 | 대안으로 고려 가능 |
+| **Crowbar** | VCC를 GND로 순간 단락 (MOSFET) | **가장 단순, target prep 최소, 저비용** | 전압 레벨 제어 불가, ringing 발생 | **PE204에 선택** |
+
+**PE204에서 crowbar를 선택한 이유**:
+1. IRLML6344 MOSFET 하나로 회로 구현이 완결된다.
+2. PCB 전원 분리가 불필요하다 — 타깃 보드의 디커플링 캡에 직접 연결할 수 있다.
+3. Raspberry Pi GPIO 3.3V 출력으로 MOSFET gate를 직접 구동할 수 있다.
+
+Reference: HHH Ch 5 pp.243-252.
+
 ### 2.2 전압 글리치 핵심 파라미터
 
 | # | 파라미터 | 물리적 의미 | PE204 공략 관련성 |
@@ -375,6 +392,31 @@ offset
 
 ---
 
+## 7-A. Countermeasure 인식
+
+일부 SoC는 fault injection에 대한 방어 기능을 내장한다. 공격 전에 타깃의 대응 기법을 파악하면 탐색 전략을 조정할 수 있다.
+
+| 대응 기법 | 원리 | FI 공격자 대응법 |
+|-----------|------|-----------------|
+| Double-check | 보안 연산을 2회 수행하고 결과 비교 | 2회 연속 글리치 (double fault) 또는 비교 명령 자체를 글리치 |
+| Random delay | 보안 연산 전후에 랜덤 지연 삽입 | 탐색 범위(offset) 확대, 반복 시도 |
+| 전압 센서 | VCC 이상 감지 시 리셋/경고 | 센서 반응 시간 이내의 짧은 글리치, 또는 센서 자체를 글리치 |
+| Glitch detector | 전압/클럭 이상 감지 전용 회로 | 감지기 우회 (보통 고가 칩에만 존재) |
+
+T31L (Ingenic, 저가 IoT SoC)에는 전용 glitch detector가 없을 가능성이 높다. 하지만 U-Boot의 checksum 재검증(double-check)은 존재할 수 있으므로, 캠페인에서 100% RESET이 계속되면 countermeasure 가능성도 고려해야 한다.
+
+Reference: HHH Ch 14 "Countermeasures"
+
+---
+
+## 7-B. 고급 공격 참고: DFA (Differential Fault Analysis)
+
+RSA-CRT 구현에서 단일 fault로 private key를 수학적으로 복구할 수 있다 (Bellcore attack). 정상 서명 s와 faulted 서명 s'에 대해 GCD(s-s', n)을 계산하면 소인수 분해가 가능하다. PE204에 직접 적용하지는 않지만, fault injection의 파괴력을 보여주는 대표적 예시이다.
+
+Reference: HHH Ch 6 pp.293-310.
+
+---
+
 ## 8. 체크포인트
 
 ### Q1: 크라우바(crowbar) 전압 글리칭의 물리적 동작을 단계별로 설명하라.
@@ -439,6 +481,22 @@ offset
 3. **정량적 이점**: AUTOGLITCH 논문 스켈레톤에 따르면, BO는 random search 대비 10x--50x 적은 시도로 첫 성공 글리치를 달성할 수 있다(Time-to-First-Success 기준).
 
 4. **Random search의 한계**: Random search는 이전 시도 결과를 전혀 활용하지 않는다. 250,000 포인트(width x offset, step 0.1)의 탐색 공간에서 0.5% 크기의 success window를 찾으려면 통계적으로 수백~수천 회 시도가 필요하다. BO는 surrogate model의 가이드로 이를 수십 회로 단축한다.
+
+---
+
+### Q5: Crowbar 방식의 장점과 단점은?
+
+**A**:
+
+**장점**:
+- 회로가 단순하다. N-channel MOSFET 1개(IRLML6344)로 구현이 완결된다.
+- Target preparation이 최소화된다. 전원 분리 없이 타깃 보드의 디커플링 캡에 직접 연결하면 된다.
+- 저비용이다. 부품 단가가 수백 원 수준이며, RPi GPIO로 직접 구동 가능하다.
+
+**단점**:
+- 글리치 전압 레벨을 제어할 수 없다. 단락 시 VCC는 항상 GND(0V)로 강하된다. Switching(MUX) 방식처럼 중간 전압으로 글리치하는 것이 불가능하다.
+- Ringing(오버슈트 스파이크)이 발생한다. MOSFET turn-off 시 배선 인덕턴스와 디커플링 캡의 공진으로 전압 스파이크가 나타날 수 있다.
+- 정밀도가 Switching 방식보다 낮다. 전압 레벨 제어가 없어 파형 재현성이 떨어질 수 있다.
 
 ---
 

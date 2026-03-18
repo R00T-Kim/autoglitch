@@ -21,7 +21,10 @@ voltage glitching 학습의 중심 교재. 아래 챕터가 로드맵 모듈과 
 | Ch 2 | Electrical Engineering Basics | Module 01 | pp.31-70 | 전압/전류/저항, 오실로스코프 기초, 납땜 |
 | Ch 3 | Identifying Components | Module 02 | pp.71-110 | PCB 분석, IC 식별, 데이터시트 읽기 |
 | Ch 5 | Debugging Interfaces / UART | Module 02 | pp.111-128 | UART/JTAG/SWD 프로토콜, 핀 식별 |
+| Ch 6 | Fault Injection Lab | Module 04 | pp.293-330 | DFA 실습, RSA-CRT 단일 fault 공격, ChipWhisperer 연동 |
 | Ch 9 | Fault Injection Attacks | Module 03, 04 | pp.261-296 | crowbar 원리, glitch 파라미터, 실전 예제 |
+| Ch 14 | Countermeasures | Module 04 | -- | FI 대응 기법 (double-check, random delay, 전압 센서, glitch detector) |
+| Appendix A | Setting Up a Test Lab | Module 05 | -- | 장비 선택 가이드, 오실로스코프 요구사항, ESD 주의사항 |
 
 ### 1.2 권장
 
@@ -125,7 +128,7 @@ voltage glitching 학습의 중심 교재. 아래 챕터가 로드맵 모듈과 
 | Fault 1-2: Voltage Glitch Introduction | 위 URL 내 | voltage glitch 기본 개념, crowbar |
 | Scope API Reference | https://chipwhisperer.readthedocs.io/en/latest/scope-api.html | scope.glitch 파라미터 상세 |
 
-#### 실전 글리칭 블로그 (Module 04, 05, 06)
+#### 실전 글리칭 블로그 / 컨퍼런스 발표 (Module 04, 05, 06)
 
 | 자료 | 저자/기관 | URL | 핵심 내용 |
 |------|----------|-----|-----------|
@@ -135,6 +138,7 @@ voltage glitching 학습의 중심 교재. 아래 챕터가 로드맵 모듈과 
 | Ingenic SoC 분석 블로그 | George Hilliard | https://george-hilliard.com/ | Ingenic T20/T31 SoC 분석, boot 과정, 펌웨어 구조 |
 | OpenIPC | OpenIPC Project | https://openipc.org/ | T31 대안 펌웨어, Ingenic SoC 지원 현황 |
 | findus/PicoGlitcher docs | M. Kesenheimer | https://fault-injection-library.readthedocs.io/en/latest/ | 저가형 글리칭 라이브러리 문서 |
+| "Breaking Code Read Protection on the NXP LPC-Family Microcontrollers" | Chris Gerlinsky (REcon Brussels 2017) | https://recon.cx/2017/brussels/resources/slides/RECON-BRX-2017-Breaking_CRP_on_NXP_LPC.pdf | MAX4619 아날로그 스위치 기반 voltage switching glitcher 설계; LPC 시리즈 code read protection 우회 실전 사례 |
 
 ### 3.3 GitHub 레포지토리
 
@@ -148,6 +152,7 @@ voltage glitching 학습의 중심 교재. 아래 챕터가 로드맵 모듈과 
 | C8051F34x_Glitch | https://github.com/debug-silicon/C8051F34x_Glitch | 디버그 프로토콜 분석 + CW 글리칭 | Module 05 |
 | chipwhisperer-target-cw308t | https://github.com/newaetech/chipwhisperer-target-cw308t | CW308 UFO baseboard 타깃 보드 모음 | Module 03 |
 | AUTOGLITCH (본 레포) | (현재 레포지토리) | 자율 closed-loop FI 프레임워크 | Module 05, 06 |
+| Glitchsink (Samy Kamkar) | https://github.com/samyk/glitchsink | 저비용 voltage glitcher 참고 설계 | Module 04, 05 |
 
 ---
 
@@ -230,6 +235,11 @@ PE204 프로젝트에 직접 필요한 데이터시트 목록. 구매 전 반드
 | Rigol DS1054Z 데이터시트 | 무료 | 영어 | 입문 | 필수 | 01, 05 |
 | KORAD KA3005D 매뉴얼 | 무료 | 영어 | 입문 | 필수 | 01, 05 |
 | 본 레포 내부 문서 | 무료 | 한국어/영어 | 중급 | 필수 | 05, 06 |
+| HHH Ch 6 "Fault Injection Lab" | 유료 | 영어 | 중급 | 권장 | 04 |
+| HHH Ch 14 "Countermeasures" | 유료 | 영어 | 중급 | 권장 | 04 |
+| HHH Appendix A "Setting Up a Test Lab" | 유료 | 영어 | 입문 | 권장 | 05 |
+| Gerlinsky "Breaking CRP on NXP LPC" (REcon 2017) | 무료 | 영어 | 중급 | 권장 | 04, 05 |
+| Kamkar "Glitchsink" (GitHub) | 무료 | 영어 | 입문~중급 | 권장 | 04, 05 |
 
 ---
 

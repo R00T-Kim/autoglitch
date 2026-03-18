@@ -339,8 +339,11 @@ voltage glitching으로 의미 있는 fault primitive를 확보한다.
 - [ ] 타깃에서 첫 글리치 실험 수행 [M05]
 - [ ] AUTOGLITCH `hil-preflight` 통과 및 run 실행 [M05]
 - [ ] 안전 정책 숙지 및 체크리스트 작성 [M05]
+- [ ] 디커플링 캡 제거 후 정상 부팅 확인 (05)
+- [ ] Ringing(오버슈트) 관찰 및 피크 전압 기록 (05)
 
 ### PE204 공략 (Module 06)
+- [ ] Big-to-Small 검증: 50µs 글리치로 타깃 리셋 확인 (06)
 - [ ] T31L boot 시퀀스 다이어그램 작성 [M06]
 - [ ] VCC 경로 및 decoupling cap 위치 확인 [M06]
 - [ ] PE204 타깃 프로파일 작성 [M06]
